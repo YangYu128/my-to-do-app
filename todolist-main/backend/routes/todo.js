@@ -54,13 +54,31 @@ router.put('/:id', authMiddleware, async (req, res) => {
 router.delete('/:id', authMiddleware, async (req, res) => {
   const { id } = req.params;
   try {
-    const todo = await Todo.findOne({ where: { id, userId: req.user.id } }); // ✅ only their todo
+    const todo = await Todo.findOne({ where: { id, userId: req.user.id } });
     if (!todo) return res.status(404).json({ error: 'Todo not found' });
 
-    await todo.destroy();
-    res.json({ message: 'Todo deleted', id });
+    await todo.update({
+      deleted: true,
+      deletedAt: new Date(), // so we can track if 7 days passed
+    });
+
+    res.json({ message: 'Todo moved to trash', id });
   } catch (err) {
     res.status(500).json({ error: 'Failed to delete todo' });
+  }
+});
+
+// PATCH /api/todos/:id/restore
+router.patch('/:id/restore', authMiddleware, async (req, res) => {
+  const { id } = req.params;
+  try {
+    const todo = await Todo.findOne({ where: { id, userId: req.user.id } });
+    if (!todo || !todo.deleted) return res.status(404).json({ error: 'Todo not found or not deleted' });
+
+    await todo.update({ deleted: false, deletedAt: null });
+    res.json({ message: 'Todo restored', id });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to restore todo' });
   }
 });
 

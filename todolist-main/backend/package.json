@@ -55,5 +55,12 @@
   
     },
   
-    "type": "commonjs"
+    "type": "commonjs",
+  
+    "devDependencies": {
+  
+      
+    "sequelize-cli": "^6.6.3"
+  
+    }
 }

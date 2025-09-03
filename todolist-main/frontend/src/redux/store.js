@@ -1,6 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import todoReducer from "./todoSlice";
-import authReducer from "./authSlice"
+import authReducer from "./authSlice";
+import deletedTodosReducer from '../redux/deletedTodoSlice';
 
 const loadState = () => {
   try {
@@ -27,6 +28,7 @@ const store = configureStore({
   reducer: {
     todo: todoReducer,
     auth: authReducer, // Ensure authReducer is imported and added here
+    deletedTodos: deletedTodosReducer,
   },
   preloadedState: {
     todo: {

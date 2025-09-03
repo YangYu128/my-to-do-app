@@ -28,7 +28,7 @@ export default function TodoPage() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-blue-600 to-emerald-400 p-4">
       <div className="bg-white shadow-lg rounded-3xl p-6 md:p-8 lg:p-12 w-full max-w-2xl">
         <h1 className="text-3xl font-bold text-center text-gray-900 mb-6">ToDo List</h1>
-
+       {/* Removed extraneous div and malformed button */}
         <div className="flex flex-wrap justify-center mb-4 gap-2">
           {["all", "pending", "completed"].map(f => (
             <button

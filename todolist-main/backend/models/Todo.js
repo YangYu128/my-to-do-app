@@ -19,6 +19,15 @@ const Todo = sequelize.define('Todo', {
     type: DataTypes.INTEGER,
     allowNull: false,
   },
+  deleted: {
+  type: DataTypes.BOOLEAN,
+  defaultValue: false,
+},
+deletedAt: {
+  type: DataTypes.DATE,
+  allowNull: true,
+}
+
 });
 
 // Relationships
